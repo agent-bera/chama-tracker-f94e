@@ -1,0 +1,228 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Chama Ledger — Savings Group Tracker</title> <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)"> <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin> <link href="[https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet"> <style> :root{--bg:#f6f4ef;--surface:#fffefa;--surface-alt:#efeae0;--ink:#1b2420;--muted:#5b6760;--accent:#14532d;--accent-hover:#0f3f22;--accent-soft:#dcfce7;--gold:#b45309;--gold-soft:#fef3c7;--danger:#b91c1c;--danger-soft:#fee2e2;--border:#ddd6c7;--radius:12px;--shadow:0 4px 18px rgba(27,36,32,.06)} *{box-sizing:border-box;margin:0;padding:0} body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased} h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.2} .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem} header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20} .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px;flex-wrap:wrap} .brand{display:flex;align-items:center;gap:.65rem;font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700;color:var(--accent)} .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:700} .header-right{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap} .pill{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .72rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--border);background:var(--surface-alt)} .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)} .pill.online .dot{background:#16a34a}.pill.online{border-color:#bbf7d0;background:#f0fdf4;color:#14532d} .pill.offline .dot{background:var(--danger)}.pill.offline{border-color:#fecaca;background:var(--danger-soft);color:var(--danger)} .auth-bar{display:flex;align-items:center;gap:.55rem;font-size:.85rem} .hero{padding:2.2rem 0 1.5rem} .hero-box{background:linear-gradient(135deg,var(--accent) 0%,#1e6b3b 100%);color:#fff;border-radius:16px;padding:2rem;box-shadow:var(--shadow);display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:center} .hero p{color:rgba(255,255,255,.88);margin-top:.6rem;max-width:54ch;font-size:.98rem} .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem} .kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.85rem} .kpi-val{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700} .kpi-lbl{font-size:.76rem;opacity:.85;margin-top:.15rem} .grid-main{display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem;padding:1.25rem 0 2.5rem} .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:1rem} .panel-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:.75rem} .panel-head h2{font-size:1.2rem} .badge{font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:var(--gold-soft);color:var(--gold)} .item-list{display:flex;flex-direction:column;gap:.65rem;max-height:340px;overflow-y:auto} .card{border:1px solid var(--border);background:var(--surface-alt);border-radius:10px;padding:.8rem .9rem} .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem} .card-title{font-weight:700;font-size:.95rem} .card-sub{font-size:.82rem;color:var(--muted);margin-top:.2rem} .amt{font-weight:700;color:var(--accent);font-size:.92rem;white-space:nowrap} .empty{font-size:.86rem;color:var(--muted);padding:.9rem;text-align:center;border:1px dashed var(--border);border-radius:10px} form{display:flex;flex-direction:column;gap:.65rem;border-top:1px solid var(--border);padding-top:.85rem} .form-title{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)} label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;font-weight:600;color:var(--ink)} input,select,textarea{width:100%;padding:.52rem .68rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:.88rem} input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px} button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:none;transition:.15s} .btn{background:var(--accent);color:#fff;padding:.58rem .95rem;font-size:.88rem} .btn:hover{background:var(--accent-hover)} .btn-sm{padding:.35rem .65rem;font-size:.78rem} .btn-outline{background:transparent;border:1px solid var(--border);color:var(--ink);padding:.45rem .8rem;font-size:.82rem} .btn-outline:hover{background:var(--surface-alt)} .btn-danger{background:var(--danger-soft);color:var(--danger);padding:.3rem .55rem;font-size:.75rem} .msg{font-size:.8rem;padding:.5rem .65rem;border-radius:8px;display:none;word-break:break-word} .msg.ok{display:block;background:var(--accent-soft);color:var(--accent);border:1px solid #bbf7d0} .msg.err{display:block;background:var(--danger-soft);color:var(--danger);border:1px solid #fecaca} .auth-section{padding:0 0 1.25rem} .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.35rem} .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem 1.25rem;box-shadow:var(--shadow)} .auth-card form{border-top:none;padding-top:.4rem} @media(max-width:960px){.hero-box,.grid-main,.auth-grid{grid-template-columns:1fr}} @media(max-width:540px){.kpis{grid-template-columns:1fr}} </style> </head> <body> <header> <div class="wrap nav-inner"> <div class="brand"><span class="brand-mark">C</span><span>Umoja Chama Tracker</span></div> <div class="header-right"> <div id="health-pill" class="pill" data-bera-health> <span class="dot"></span> <span id="health-text">Checking connection</span> </div> <div class="auth-bar" data-bera-auth-status> <span id="auth-label" class="pill">Signed out</span> <button type="button" id="logout-btn" class="btn-outline btn-sm" style="display:none">Log out</button> </div> </div> </div> </header> <section class="hero"> <div class="wrap"> <div class="hero-box"> <div> <h1>Transparent group savings, contributions &amp; meetings.</h1> <p>Track active chama members, log periodic savings deposits, and coordinate upcoming welfare and investment meetings in one shared ledger.</p> </div> <div class="kpis"> <div class="kpi"><div class="kpi-val" id="kpi-members">0</div><div class="kpi-lbl">Members</div></div> <div class="kpi"><div class="kpi-val" id="kpi-total">0</div><div class="kpi-lbl">Contributions</div></div> <div class="kpi"><div class="kpi-val" id="kpi-meetings">0</div><div class="kpi-lbl">Meetings</div></div> </div> </div> </div> </section> <section class="auth-section" id="auth-panel"> <div class="wrap auth-grid"> <div class="auth-card"> <h3>Member Sign In</h3> <form id="login-form" data-bera-form="login"> <label>Email or Username<input type="text" name="email" placeholder="grace@umoja.org" required></label> <label>Password<input type="password" name="password" placeholder="••••••••" required></label> <button type="submit" class="btn">Sign In</button> <div class="msg" id="login-msg"></div> </form> </div> <div class="auth-card"> <h3>Register Account</h3> <form id="register-form" data-bera-form="register"> <label>Full Name<input type="text" name="name" placeholder="Grace Wanjiku" required></label> <label>Email<input type="email" name="email" placeholder="grace@umoja.org" required></label> <label>Password<input type="password" name="password" placeholder="Create password" required></label> <button type="submit" class="btn">Create Account</button> <div class="msg" id="register-msg"></div> </form> </div> </div> </section> <main class="wrap grid-main"> <section class="panel"> <div class="panel-head"><h2>Members</h2><span class="badge" id="count-members">0</span></div> <div class="item-list" id="list-members" data-bera-list="members"></div> <form id="form-members" data-bera-form="members"> <div class="form-title">Add Member</div> <label>Full Name<input type="text" name="name" placeholder="Samuel Kamau" required></label> <label>Phone<input type="text" name="phone" placeholder="+254 712 345 678"></label> <label>Role<select name="role"><option value="Member">Member</option><option value="Treasurer">Treasurer</option><option value="Secretary">Secretary</option><option value="Chair">Chair</option></select></label> <button type="submit" class="btn">Add Member</button> <div class="msg" id="msg-members"></div> </form> </section> <section class="panel"> <div class="panel-head"><h2>Contributions</h2><span class="badge" id="count-contributions">0</span></div> <div class="item-list" id="list-contributions" data-bera-list="contributions"></div> <form id="form-contributions" data-bera-form="contributions"> <div class="form-title">Record Contribution</div> <label>Member Name or ID<input type="text" name="member_name" placeholder="Samuel Kamau or 1" required></label> <label>Amount<input type="number" step="0.01" min="0.01" name="amount" placeholder="2500" required></label> <label>Date<input type="date" name="date" required></label> <label>Note<input type="text" name="note" placeholder="Monthly merry-go-round"></label> <button type="submit" class="btn">Save Contribution</button> <div class="msg" id="msg-contributions"></div> </form> </section> <section class="panel"> <div class="panel-head"><h2>Meeting Dates</h2><span class="badge" id="count-meetings">0</span></div> <div class="item-list" id="list-meetings" data-bera-list="meetings"></div> <form id="form-meetings" data-bera-form="meetings"> <div class="form-title">Schedule Meeting</div> <label>Title / Agenda<input type="text" name="title" placeholder="December Dividend Review" required></label> <label>Date<input type="date" name="date" required></label> <label>Location<input type="text" name="location" placeholder="Community Hall / Zoom"></label> <button type="submit" class="btn">Schedule Meeting</button> <div class="msg" id="msg-meetings"></div> </form> </section> </main> <script> (function(){ const state = { members: [], contributions: [], meetings: [], user: null }; function setMsg(el, text, isErr){ if(!el) return; el.textContent = text; el.className = 'msg ' + (isErr ? 'err' : 'ok'); } function clearMsg(el){ if(!el) return; el.textContent = ''; el.className = 'msg'; } function esc(v){ return String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); } function extractList(data, key){ if(Array.isArray(data)) return data; if(data && Array.isArray(data[key])) return data[key]; if(data && Array.isArray(data.items)) return data.items; if(data && Array.isArray(data.data)) return data.data; return []; } async function checkHealth(){ const pill = document.getElementById('health-pill'); const txt = document.getElementById('health-text'); try{ const res = await fetch('api/health'); if(!res.ok) throw new Error('HTTP ' + res.status); pill.classList.remove('offline'); pill.classList.add('online'); txt.textContent = 'API online'; }catch(_){ pill.classList.remove('online'); pill.classList.add('offline'); txt.textContent = 'API offline'; } } function updateKPIs(){ document.getElementById('kpi-members').textContent = state.members.length; document.getElementById('count-members').textContent = state.members.length; document.getElementById('kpi-meetings').textContent = state.meetings.length; document.getElementById('count-meetings').textContent = state.meetings.length; document.getElementById('count-contributions').textContent = state.contributions.length; const sum = state.contributions.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0); document.getElementById('kpi-total').textContent = sum.toLocaleString(undefined, { maximumFractionDigits: 2 }); } function renderMembers(){ const box = document.getElementById('list-members'); if(!state.members.length){ box.innerHTML = '<div class="empty">No members recorded yet.</div>'; updateKPIs(); return; } box.innerHTML = state.members.map(m => { const id = m.id ?? ''; return `<div class="card"> <div class="card-top"> <div> <div class="card-title">${esc(m.name || m.full_name || 'Member #' + id)}</div> <div class="card-sub">${esc(m.role || 'Member')}${m.phone ? ' · ' + esc(m.phone) : ''}</div> </div> ${id !== '' ? `<button type="button" class="btn-danger" data-del-member="${esc(id)}">Remove</button>` : ''} </div> </div>`; }).join(''); box.querySelectorAll('[data-del-member]').forEach(btn => { btn.addEventListener('click', async () => { const id = btn.getAttribute('data-del-member'); const msg = document.getElementById('msg-members'); try{ const res = await fetch('api/members/' + encodeURIComponent(id), { method: 'DELETE' }); const body = await res.text(); if(!res.ok) throw new Error(body || ('HTTP ' + res.status)); setMsg(msg, 'Member removed.', false); await loadResource('members'); }catch(err){ setMsg(msg, 'Delete failed: ' + err.message, true); } }); }); updateKPIs(); } function renderContributions(){ const box = document.getElementById('list-contributions'); if(!state.contributions.length){ box.innerHTML = '<div class="empty">No contributions logged yet.</div>'; updateKPIs(); return; } box.innerHTML = state.contributions.map(c => { const who = c.member_name || c.member || (c.member_id ? 'Member #' + c.member_id : 'Member'); return `<div class="card"> <div class="card-top"> <div> <div class="card-title">${esc(who)}</div> <div class="card-sub">${esc(c.date || c.created_at || '')}${c.note ? ' · ' + esc(c.note) : ''}</div> </div> <div class="amt">${esc(c.amount ?? 0)}</div> </div> </div>`; }).join(''); updateKPIs(); } function renderMeetings(){ const box = document.getElementById('list-meetings'); if(!state.meetings.length){ box.innerHTML = '<div class="empty">No upcoming meetings scheduled.</div>'; updateKPIs(); return; } box.innerHTML = state.meetings.map(mt => `<div class="card"> <div class="card-top"> <div> <div class="card-title">${esc(mt.title || mt.agenda || 'Chama Meeting')}</div> <div class="card-sub">${esc(mt.date || '')}${mt.location ? ' · ' + esc(mt.location) : ''}</div> </div> </div> </div>`).join(''); updateKPIs(); } async function loadResource(segment){ try{ const res = await fetch('api/' + segment); if(!res.ok) throw new Error('HTTP ' + res.status); const data = await res.json(); state[segment] = extractList(data, segment); }catch(_){ state[segment] = []; } if(segment === 'members') renderMembers(); if(segment === 'contributions') renderContributions(); if(segment === 'meetings') renderMeetings(); } function bindCreateForm(formId, segment, msgId){ const form = document.getElementById(formId); const msg = document.getElementById(msgId); form.addEventListener('submit', async (e) => { e.preventDefault(); clearMsg(msg); const payload = {}; new FormData(form).forEach((val, k) => { const trimmed = typeof val === 'string' ? val.trim() : val; if(trimmed !== '') payload[k] = k === 'amount' ? Number(trimmed) : trimmed; }); try{ const res = await fetch('api/' + segment, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const text = await res.text(); let parsed = null; try{ parsed = JSON.parse(text); }catch(_){} if(!res.ok) throw new Error((parsed && (parsed.error || parsed.message)) || text || ('HTTP ' + res.status)); form.reset(); setMsg(msg, 'Saved successfully.', false); await loadResource(segment); }catch(err){ setMsg(msg, err.message, true); } }); } function updateAuthUI(){ const label = document.getElementById('auth-label'); const logoutBtn = document.getElementById('logout-btn'); if(state.user){ const display = state.user.name || state.user.email || 'Signed-in member'; label.textContent = 'Signed in: ' + display; logoutBtn.style.display = 'inline-block'; }else{ label.textContent = 'Signed out'; logoutBtn.style.display = 'none'; } } function bindAuthForm(formId, endpoint, msgId, isRegister){ const form = document.getElementById(formId); const msg = document.getElementById(msgId); form.addEventListener('submit', async (e) => { e.preventDefault(); clearMsg(msg); const payload = {}; new FormData(form).forEach((val, k) => { const trimmed = typeof val === 'string' ? val.trim() : val; if(trimmed !== '') payload[k] = trimmed; }); try{ const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const text = await res.text(); let data = null; try{ data = JSON.parse(text); }catch(_){} if(!res.ok) throw new Error((data && (data.error || data.message)) || text || ('HTTP ' + res.status)); const userObj = (data && (data.user || data.member)) || { name: payload.name || payload.email, email: payload.email }; if(!isRegister || data){ state.user = userObj; updateAuthUI(); } setMsg(msg, (data && (data.message || data.status)) || (isRegister ? 'Registration successful.' : 'Signed in successfully.'), false); form.reset(); }catch(err){ setMsg(msg, err.message, true); } }); } document.getElementById('logout-btn').addEventListener('click', () => { state.user = null; updateAuthUI(); }); bindCreateForm('form-members', 'members', 'msg-members'); bindCreateForm('form-contributions', 'contributions', 'msg-contributions'); bindCreateForm('form-meetings', 'meetings', 'msg-meetings'); bindAuthForm('login-form', 'api/auth/login', 'login-msg', false); bindAuthForm('register-form', 'api/auth/register', 'register-msg', true); checkHealth(); loadResource('members'); loadResource('contributions'); loadResource('meetings'); })(); </script> <script data-bera-wiring="1">
+(function () {
+'use strict';
+function beraHealth() { return fetch('api/health').then(function (r) { if (!r.ok) { throw new Error('offline'); } return r.json().catch(function () { return null; }); }); }
+function beraLoad_members() { return fetch('api/members').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_members(data) { return fetch('api/members', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_contributions() { return fetch('api/contributions').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_contributions(data) { return fetch('api/contributions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_meetings() { return fetch('api/meetings').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_meetings(data) { return fetch('api/meetings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+var BERA_LOADERS = { "members": beraLoad_members, "contributions": beraLoad_contributions, "meetings": beraLoad_meetings };
+var BERA_CREATORS = { "members": beraCreate_members, "contributions": beraCreate_contributions, "meetings": beraCreate_meetings };
+var beraHealthCall = beraHealth;
+var beraLoginCall = null;
+var beraRegisterCall = null;
+var BERA_WIRING = {"health":true,"resources":[{"seg":"members","title":"Members","fields":[{"name":"name","type":"text","numeric":false},{"name":"phone","type":"text","numeric":false},{"name":"email","type":"email","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"contributions","title":"Contributions","fields":[{"name":"member_id","type":"text","numeric":true},{"name":"amount","type":"number","numeric":true},{"name":"date","type":"text","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"meetings","title":"Meetings","fields":[{"name":"date","type":"text","numeric":false},{"name":"venue","type":"text","numeric":false}],"hasList":true,"hasCreate":true}],"auth":{"login":false,"register":false,"registerSeg":null}};
+
+function beraEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function beraItems(j) { if (Array.isArray(j)) return j; if (j && Array.isArray(j.items)) return j.items; if (j && Array.isArray(j.data)) return j.data; if (j && typeof j === 'object') return [j]; return []; }
+function beraMeta(el) { return String((el && el.id) || '') + ' ' + String((el && el.className) || ''); }
+function beraFindList(seg) {
+  var el = document.querySelector('[data-bera-list="' + seg + '"]');
+  if (el) return el;
+  el = document.getElementById(seg + '-list') || document.getElementById(seg);
+  if (el) return el;
+  try { el = document.querySelector('.' + seg + '-list'); } catch (e) { el = null; }
+  if (el) return el;
+  var tables = document.querySelectorAll('table');
+  for (var i = 0; i < tables.length; i++) {
+    if (beraMeta(tables[i]).toLowerCase().indexOf(seg) >= 0) { var tb = tables[i].querySelector('tbody'); if (tb) return tb; }
+  }
+  var tbs = document.querySelectorAll('tbody');
+  for (var j = 0; j < tbs.length; j++) {
+    var p = tbs[j].parentElement;
+    while (p && p !== document.body) { if (beraMeta(p).toLowerCase().indexOf(seg) >= 0) return tbs[j]; p = p.parentElement; }
+  }
+  return null;
+}
+function beraSection(seg, title) {
+  var s = document.querySelector('section[data-bera-auto="' + seg + '"]');
+  if (s) return s;
+  s = document.createElement('section');
+  s.setAttribute('data-bera-auto', seg);
+  s.innerHTML = '<h2>' + beraEsc(title) + '</h2><div data-bera-host="1"></div>';
+  document.body.appendChild(s);
+  return s;
+}
+function beraRender(res) {
+  var loader = BERA_LOADERS[res.seg];
+  if (!loader) return;
+  loader().then(function (j) {
+    var items = beraItems(j);
+    var host = beraFindList(res.seg);
+    if (!host) host = beraSection(res.seg, res.title).querySelector('[data-bera-host]');
+    if (!host) return;
+    var fields = res.fields.map(function (f) { return f.name; });
+    if (!fields.length && items.length) fields = Object.keys(items[0] || {});
+    if (host.tagName === 'TBODY') {
+      host.innerHTML = items.map(function (it) { return '<tr>' + fields.map(function (f) { return '<td>' + beraEsc(it ? it[f] : '') + '</td>'; }).join('') + '</tr>'; }).join('');
+    } else {
+      host.innerHTML = items.length ? items.map(function (it) { return '<div class="bera-item">' + fields.map(function (f) { return '<div><strong>' + beraEsc(f) + ':</strong> ' + beraEsc(it ? it[f] : '') + '</div>'; }).join('') + '</div>'; }).join('') : '<p>No items yet.</p>';
+    }
+  }).catch(function () {});
+}
+function beraFormValues(form, res) {
+  var data = {};
+  var numeric = {};
+  if (res) res.fields.forEach(function (f) { if (f.numeric) numeric[f.name] = true; });
+  var fd = new FormData(form);
+  fd.forEach(function (v, k) { if (typeof v === 'string') data[k] = (numeric[k] && v !== '' && !isNaN(Number(v))) ? Number(v) : v; });
+  return data;
+}
+function beraSay(form, msg, ok) {
+  var el = form.querySelector('[data-bera-status]');
+  if (!el && form.parentElement) {
+    var near = form.parentElement.querySelector('[data-bera-status]');
+    if (near && !near.closest('form')) el = near;
+  }
+  if (!el) { el = document.createElement('p'); el.setAttribute('data-bera-status', '1'); form.appendChild(el); }
+  el.textContent = msg;
+  el.style.color = ok ? 'green' : 'red';
+}
+function beraFindCreateForm(res) {
+  var f = document.querySelector('form[data-bera-form="' + res.seg + '"]') || document.getElementById(res.seg + '-form');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) {
+    var meta = (beraMeta(forms[i]) + ' ' + String(forms[i].getAttribute('action') || '')).toLowerCase();
+    if (meta.indexOf(res.seg) >= 0) return forms[i];
+  }
+  return null;
+}
+function beraBuildForm(res) {
+  var form = document.createElement('form');
+  form.setAttribute('data-bera-form', res.seg);
+  form.innerHTML = res.fields.map(function (f) { return '<label>' + beraEsc(f.name) + ' <input name="' + beraEsc(f.name) + '" type="' + f.type + '"></label> '; }).join('') + '<button type="submit">Save</button>';
+  return form;
+}
+function beraWireCreate(res, form) {
+  var create = BERA_CREATORS[res.seg];
+  if (!create || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    create(beraFormValues(form, res)).then(function () { beraSay(form, 'Saved', true); try { form.reset(); } catch (e) {} beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Save failed'), false); });
+  });
+}
+function beraFormMentions(form, re) {
+  var meta = (beraMeta(form) + ' ' + String(form.getAttribute('action') || '')).toLowerCase();
+  return re.test(meta);
+}
+function beraHasPassword(form) { return !!form.querySelector('input[type="password"]'); }
+function beraFindRegisterForm() {
+  var f = document.querySelector('form[data-bera-form="register"]') || document.getElementById('register-form') || document.getElementById('registerForm');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) { if (beraFormMentions(forms[i], /register|sign[-_ ]?up/) && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraFindLoginForm(registerForm) {
+  var f = document.querySelector('form[data-bera-form="login"]') || document.getElementById('login-form') || document.getElementById('loginForm');
+  if (f && f !== registerForm) return f;
+  var forms = document.querySelectorAll('form');
+  var i;
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i]) && beraFormMentions(forms[i], /login|sign[-_ ]?in/)) return forms[i]; }
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraAuthValues(form) {
+  var data = beraFormValues(form, null);
+  if (data.email === undefined || data.password === undefined) {
+    var inputs = form.querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) {
+      var type = String(inputs[i].getAttribute('type') || 'text').toLowerCase();
+      var hint = (String(inputs[i].name || '') + ' ' + String(inputs[i].id || '')).toLowerCase();
+      if (type === 'password' && data.password === undefined) data.password = inputs[i].value;
+      else if ((type === 'email' || /email|user/.test(hint)) && data.email === undefined) data.email = inputs[i].value;
+    }
+  }
+  return data;
+}
+function beraWireLogin(form) {
+  if (!beraLoginCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = beraAuthValues(form);
+    beraLoginCall(data).then(function (j) {
+      var user = (j && j.user) || j || {};
+      try { localStorage.setItem('beraUser', JSON.stringify(user)); } catch (e) {}
+      var who = user.email || data.email || user.name || '';
+      var els = document.querySelectorAll('[data-bera-auth-status], #auth-status');
+      for (var i = 0; i < els.length; i++) els[i].textContent = 'Signed in as ' + who;
+      beraSay(form, 'Signed in as ' + who, true);
+    }).catch(function (err) { beraSay(form, String((err && err.message) || err || 'Login failed'), false); });
+  });
+}
+function beraWireRegister(form, res) {
+  if (!beraRegisterCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    beraRegisterCall(beraFormValues(form, res)).then(function () { beraSay(form, 'Registered', true); try { form.reset(); } catch (e) {} if (res) beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Registration failed'), false); });
+  });
+}
+function beraSetHealth(ok) {
+  var els = document.querySelectorAll('[data-bera-health], #health, .health-badge, #health-status');
+  for (var i = 0; i < els.length; i++) els[i].textContent = ok ? 'Online' : 'Offline';
+}
+function beraInitHealth() {
+  if (!BERA_WIRING.health || !beraHealthCall) return;
+  beraHealthCall().then(function () { beraSetHealth(true); }).catch(function () { beraSetHealth(false); });
+}
+function beraInitLists() {
+  BERA_WIRING.resources.forEach(function (res) { if (res.hasList) beraRender(res); });
+}
+function beraInitForms() {
+  var registerForm = BERA_WIRING.auth.register ? beraFindRegisterForm() : null;
+  BERA_WIRING.resources.forEach(function (res) {
+    if (!res.hasCreate) return;
+    var form = beraFindCreateForm(res);
+    if (form && registerForm && form === registerForm) form = null;
+    if (!form) {
+      if (BERA_WIRING.auth.registerSeg === res.seg) return;
+      form = beraBuildForm(res);
+      beraSection(res.seg, res.title).appendChild(form);
+    }
+    beraWireCreate(res, form);
+  });
+}
+function beraInitAuth() {
+  var need = BERA_WIRING.auth;
+  if (!need.login && !need.register) return;
+  var usersRes = null;
+  BERA_WIRING.resources.forEach(function (r) { if (r.seg === need.registerSeg) usersRes = r; });
+  var registerForm = need.register ? beraFindRegisterForm() : null;
+  var loginForm = need.login ? beraFindLoginForm(registerForm) : null;
+  if ((need.register && !registerForm) || (need.login && !loginForm)) {
+    var sec = document.querySelector('section[data-bera-auto="auth"]');
+    if (!sec) { sec = document.createElement('section'); sec.setAttribute('data-bera-auto', 'auth'); sec.innerHTML = '<h2>Account</h2>'; document.body.appendChild(sec); }
+    if (need.register && !registerForm) {
+      registerForm = beraBuildForm(usersRes || { seg: 'register', title: 'Register', fields: [{ name: 'name', type: 'text', numeric: false }, { name: 'email', type: 'email', numeric: false }, { name: 'password', type: 'password', numeric: false }] });
+      registerForm.setAttribute('data-bera-form', 'register');
+      sec.appendChild(registerForm);
+    }
+    if (need.login && !loginForm) {
+      loginForm = document.createElement('form');
+      loginForm.setAttribute('data-bera-form', 'login');
+      loginForm.innerHTML = '<label>email <input name="email" type="email"></label> <label>password <input name="password" type="password"></label> <button type="submit">Login</button>';
+      sec.appendChild(loginForm);
+    }
+  }
+  if (registerForm && need.register) beraWireRegister(registerForm, usersRes);
+  if (loginForm && need.login) beraWireLogin(loginForm);
+}
+function beraInit() {
+  try { beraInitHealth(); } catch (e) {}
+  try { beraInitLists(); } catch (e) {}
+  try { beraInitForms(); } catch (e) {}
+  try { beraInitAuth(); } catch (e) {}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', beraInit); else beraInit();
+
+})();
+</script>
+</body> </html>
