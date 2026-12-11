@@ -1,0 +1,13 @@
+{
+  "name": "chama-tracker-f94e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A chama savings group tracker that manages members, contributions, and meeting dates.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
